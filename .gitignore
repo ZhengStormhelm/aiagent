@@ -5,6 +5,7 @@ build/
 dist/
 wheels/
 *.egg-info
+calculator/lorem.txt
 
 # Virtual environments
 .venv
