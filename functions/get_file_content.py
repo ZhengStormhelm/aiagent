@@ -1,10 +1,9 @@
 import os
+from config import MAX_CHARS
 
 def get_file_content(working_directory, file_path):
     abs_working_dir = os.path.abspath(working_directory)
     target_file_path = os.path.abspath(os.path.join(working_directory, file_path))
-    print(target_file_path)
-    MAX_CHARS = 10000
 
     if not target_file_path.startswith(abs_working_dir):
         return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
@@ -14,11 +13,13 @@ def get_file_content(working_directory, file_path):
     
     try:
         with open(target_file_path, "r") as f:
-            file_content_string = f.read()
-
-        if len(file_content_string) > MAX_CHARS:
-            file_content_string = file_content_string[:MAX_CHARS] + f'...File "{file_path}" truncated at 10000 characters'
+            content = f.read(MAX_CHARS)
         
-        return file_content_string
+        if os.path.getsize(target_file_path) > MAX_CHARS:
+            content += (
+                f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
+            )
+        
+        return content
     except Exception as e:
             return f"Error reading the file: {e}"
