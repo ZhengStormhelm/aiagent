@@ -27,7 +27,7 @@ def get_file_content(working_directory, file_path):
 
 schema_get_file_content = types.FunctionDeclaration(
     name="get_file_content",
-    description="Get the content of the specified file,the path of the file is constrained to the working directory.",
+    description=f"Reads and returns the first {MAX_CHARS} characters of the content from a specified file within the working directory.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
@@ -36,5 +36,6 @@ schema_get_file_content = types.FunctionDeclaration(
                 description="The path of the specified file, relative to the working directory.",
             ),
         },
+        required=["file_path"],
     ),
 )

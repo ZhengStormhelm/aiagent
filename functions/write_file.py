@@ -25,7 +25,7 @@ def write_file(working_directory, file_path, content):
 
 schema_write_file = types.FunctionDeclaration(
     name="write_file",
-    description="Overwrite the content of the specified file with the given argument, the path of the file is constrained to the working directory.",
+    description="Overwrite the content of the specified file with the given argument, the path of the file is constrained to the working directory.Creates the file if it doesn't exist.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
@@ -38,5 +38,6 @@ schema_write_file = types.FunctionDeclaration(
                 description="The argument that is used to overwrite the content of the specified file",
             ),
         },
+        required=["file_path", "content"],
     ),
 )
