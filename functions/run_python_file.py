@@ -47,7 +47,7 @@ def run_python_file(working_directory, file_path, args=[]):
 
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
-    description="Execute a Python file with optional arguments, the path of the python file is constrained to the working directory.",
+    description="Execute a Python file with optional arguments, the path of the python file is constrained to the working directory. Don't ask for arguments if not given any",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
