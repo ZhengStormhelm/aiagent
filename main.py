@@ -33,9 +33,25 @@ def main():
         types.Content(role="user", 
         parts=[types.Part(text=user_prompt)]),
     ]
+    response = generate_content(client, messages, verbose)
 
-    generate_content(client, messages, verbose)
+    messages.append(
+        types.Content(role="user", 
+        parts=[types.Part(response)]),
+    )
 
+    i = 0
+
+    while i <= 20:
+        try:
+            response = generate_content(clientm, messages, verbose)
+
+            if isinstance(response, string):
+                break
+            i += 1
+        except Exception as e:
+            raise f"Error: {e}"
+            
 def generate_content(client, messages, verbose):
     response = client.models.generate_content(
         model='gemini-2.0-flash-001', 
@@ -53,6 +69,9 @@ def generate_content(client, messages, verbose):
         return response.text
     
     function_responses = []
+        
+    for candidate in response.candidates:
+        function_responses.append(candidate.content)
 
     for function_call_part in response.function_calls:     
         function_call_result = call_function(function_call_part)
@@ -70,6 +89,8 @@ def generate_content(client, messages, verbose):
 
     if not function_responses:
         raise Exception("no function responses generated, exiting.")
+    
+    return function_responses
 
 if __name__ == "__main__":
     main()
